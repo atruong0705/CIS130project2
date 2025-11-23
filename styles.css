@@ -1,0 +1,221 @@
+/* CIS130 Project 2
+   Grid layout used for the main sections and the About content.
+   Headings use a serif font; body content uses a sans-serif font.
+*/
+
+/* base + typography: two different fonts */
+:root {
+  --bg: #f5f5f5;
+  --ink: #111827;
+  --card: #ffffff;
+  --border: #e5e7eb;
+  --accent: #0b3a6a;
+  --btn: #0b3a6a;
+  --btn-hover: #145bb5;
+  --rep: #ff0000;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: Arial, Helvetica, sans-serif; /* body font */
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+/* headings use a different font family */
+h1, h2, h3 {
+  font-family: "Georgia", "Times New Roman", serif;
+}
+
+/* skip link for accessibility */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skip-link:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 8px 10px;
+  background: #000;
+  color: #fff;
+  z-index: 10;
+}
+
+/* header + nav */
+.site-header {
+  background-color: var(--accent);
+  color: #ffffff;
+  padding: 1.5rem 1rem;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.tagline {
+  margin: 0.3rem 0 1rem;
+  font-size: 0.95rem;
+}
+
+.nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.nav a {
+  color: #ffdd66;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.nav a:hover,
+.nav a:focus {
+  text-decoration: underline;
+}
+
+/* main layout uses grid */
+.layout {
+  max-width: 1100px;
+  margin: 1.5rem auto 2rem;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: var(--card);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* About section grid (image + text) */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.candidate-figure {
+  margin: 0;
+  text-align: center;
+}
+
+.candidate-photo {
+  max-width: 100%;        /* responsive image */
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.candidate-name {
+  margin-top: 0.5rem;
+  font-weight: 700;
+}
+
+/* party color for Republican */
+.party {
+  font-weight: 600;
+}
+
+.party-rep {
+  color: var(--rep);
+}
+
+/* buttons with hover color change */
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  border: none;
+  background-color: var(--btn);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus {
+  background-color: var(--btn-hover);   /* all buttons change color on hover */
+  transform: translateY(-1px);
+}
+
+/* volunteer form */
+.volunteer-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.field input {
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+.note {
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+/* footer */
+.site-footer {
+  background-color: var(--accent);
+  color: #ffffff;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+.site-footer a {
+  color: #ffdd66;
+  text-decoration: none;
+}
+
+.site-footer a:hover,
+.site-footer a:focus {
+  text-decoration: underline;
+}
+
+/* responsive adjustments */
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
